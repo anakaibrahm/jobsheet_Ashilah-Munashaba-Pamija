@@ -43,11 +43,11 @@
             {{-- Tombol --}}
             <div class="d-flex gap-2">
 
-                <a href="#" class="btn btn-outline-light px-4">
+                <a href="{{ route('login') }}" class="btn btn-outline-light px-4">
                     Masuk
                 </a>
 
-                <a href="#" class="btn btn-warning px-4 fw-semibold">
+                <a href="{{ route('register') }}" class="btn btn-warning px-4 fw-semibold">
                     Daftar
                 </a>
 
