@@ -6,6 +6,7 @@ use App\Http\Controllers\LoginController;
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\LogoutController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\CustomerController;
 
 Route::controller(GuestController::class)->group(function () {
 
@@ -78,4 +79,22 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
     Route::delete('/user/{id}', [AdminController::class, 'userDestroy'])->name('user.destroy');
 
+});
+
+// Customer Routes
+Route::controller(CustomerController::class)
+->prefix('customer')
+->name('customer.')
+->group(function () {
+    Route::get('/dashboard', 'dashboard')
+    ->name('dashboard');
+    
+    Route::get('/katalog', 'katalog')
+    ->name('katalog');
+
+    Route::get('/order', 'order')
+    ->name('order');
+
+    Route::post('/order', 'storeOrder')
+    ->name('order.store');
 });

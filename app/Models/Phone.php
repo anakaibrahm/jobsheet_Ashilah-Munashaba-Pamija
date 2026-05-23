@@ -20,4 +20,9 @@ class Phone extends Model
         'tahun',
         'deskripsi',
         ];
+        
+        public function orders()
+        {
+            return $this->hasMany(Order::class, 'phone_id');
+        }
 }

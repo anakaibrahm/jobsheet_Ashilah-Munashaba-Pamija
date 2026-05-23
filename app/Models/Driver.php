@@ -20,4 +20,9 @@ class Driver extends Model
     protected $hidden = [
         'password',
     ];
+    
+    public function orders()
+    {
+        return $this->hasMany(Order::class, 'driver_id');
+    }
 }
