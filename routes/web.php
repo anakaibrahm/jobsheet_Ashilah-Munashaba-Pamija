@@ -7,6 +7,8 @@ use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\LogoutController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\OperatorController;
+use App\Http\Controllers\DriverController;
 
 Route::controller(GuestController::class)->group(function () {
 
@@ -97,4 +99,32 @@ Route::controller(CustomerController::class)
 
     Route::post('/order', 'storeOrder')
     ->name('order.store');
+});
+
+// Operator Routes
+Route::prefix('operator')->name('operator.')->group(function () {
+    Route::get('/dashboard', [OperatorController::class, 'dashboard'])
+        ->name('dashboard');
+
+    Route::get('/order', [OperatorController::class, 'orders'])
+        ->name('order');
+
+    Route::put('/order/{id}', [OperatorController::class, 'updateOrder'])
+        ->name('order.update');
+
+});
+
+// Driver Routes
+
+Route::prefix('driver')->name('driver.')->group(function () {
+
+    Route::get('/dashboard', [DriverController::class, 'dashboard'])
+        ->name('dashboard');
+
+    Route::get('/order', [DriverController::class, 'orders'])
+        ->name('order');
+
+    Route::post('/order/{id}/complete', [DriverController::class, 'completeOrder'])
+        ->name('order.complete');
+
 });
